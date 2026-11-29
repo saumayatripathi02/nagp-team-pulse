@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: teampulse-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 5s
+      retries: 10
+
+  localstack:
+    image: localstack/localstack:3
+    container_name: teampulse-localstack
+    ports: ["4566:4566"]
+    environment:
+      SERVICES: dynamodb,events,lambda,secretsmanager,sqs,sns,ses,logs
+      AWS_DEFAULT_REGION: ap-south-1
+    volumes:
+      - localstack:/var/lib/localstack
+      - ./infra/localstack/init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh
+
+volumes:
+  pgdata:
+  localstack:

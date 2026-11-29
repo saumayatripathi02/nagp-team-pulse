@@ -1,0 +1,33 @@
+{
+	"/": [
+		"src/routes/+layout.ts",
+		"src/routes/+layout.ts"
+	],
+	"/admin": [
+		"src/routes/+layout.ts"
+	],
+	"/analytics": [
+		"src/routes/+layout.ts"
+	],
+	"/challenges": [
+		"src/routes/+layout.ts"
+	],
+	"/challenges/[id]": [
+		"src/routes/+layout.ts"
+	],
+	"/habits": [
+		"src/routes/+layout.ts"
+	],
+	"/login": [
+		"src/routes/+layout.ts"
+	],
+	"/notifications": [
+		"src/routes/+layout.ts"
+	],
+	"/recommendations": [
+		"src/routes/+layout.ts"
+	],
+	"/register": [
+		"src/routes/+layout.ts"
+	]
+}
